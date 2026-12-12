@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 900-eleve-test
+      author: scolarite
+      context: test
+      changes:
+        - insert:
+            tableName: eleves
+            columns:
+              - column: { name: id, valueNumeric: 2 }
+              - column: { name: matricule, value: E2026-001 }
+              - column: { name: nom, value: Alami }
+              - column: { name: prenom, value: Youssef }
+              - column: { name: date_naissance, valueDate: "2015-03-10" }
+              - column: { name: adresse, value: Casablanca }
+              - column: { name: parent_id, valueNumeric: 5 }
+        - insert:
+            tableName: inscriptions
+            columns:
+              - column: { name: id, valueNumeric: 1 }
+              - column: { name: eleve_id, valueNumeric: 2 }
+              - column: { name: classe_id, valueNumeric: 3 }
+              - column: { name: annee_scolaire, value: "2026-2027" }
+              - column: { name: statut, value: validee }

@@ -5,3 +5,6 @@ databaseChangeLog:
   - include:
       file: 002-inscriptions.yaml
       relativeToChangelogFile: true
+  - include:
+      file: 900-donnees-test.yaml
+      relativeToChangelogFile: true
