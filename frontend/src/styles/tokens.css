@@ -1,0 +1,51 @@
+/* =========================================================
+   Elfath — design tokens
+   Couleurs tirées de l'école : bleu royal de la façade,
+   bleu ciel du logo, jaune de la tour, rouge des uniformes,
+   violet des banderoles.
+   ========================================================= */
+:root {
+  /* Marque */
+  --navy: #14235f;
+  --blue-800: #1b3a8f;
+  --blue-600: #2352c2;
+  --blue-500: #2f6fd6;
+  --sky-400: #4fb0e8;
+  --sky-100: #dcefFB;
+  --sky-50: #f0f7fd;
+  --yellow: #f5c21b;
+  --yellow-100: #fff4cc;
+  --red: #d7263d;
+  --red-100: #fde4e7;
+  --purple: #7a4fc0;
+  --purple-100: #efe7fb;
+
+  /* Statuts (réservés : jamais pour des séries de graphiques) */
+  --ok: #157a4f;
+  --ok-bg: #e2f5ec;
+  --warn: #9a6400;
+  --warn-bg: #fff2d6;
+  --bad: #b42335;
+  --bad-bg: #fde6e9;
+  --info: #1b5fa8;
+  --info-bg: #e3effb;
+
+  /* Neutres */
+  --ink: #142033;
+  --ink-2: #44546a;
+  --mute: #6a7a8f;
+  --line: #dfe7f1;
+  --surface: #ffffff;
+  --bg: #f4f7fb;
+
+  /* Typo & forme */
+  --font: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 22px;
+  --shadow-sm: 0 1px 2px rgb(20 35 95 / 6%), 0 1px 1px rgb(20 35 95 / 4%);
+  --shadow: 0 6px 20px -6px rgb(20 35 95 / 18%), 0 2px 6px rgb(20 35 95 / 6%);
+  --shadow-lg: 0 24px 60px -18px rgb(20 35 95 / 35%);
+  --sidebar-w: 268px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
