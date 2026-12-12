@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-eleves
+      author: scolarite
+      changes:
+        - createTable:
+            tableName: eleves
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: matricule
+                  type: VARCHAR(50)
+                  constraints: { nullable: false, unique: true }
+              - column:
+                  name: nom
+                  type: VARCHAR(100)
+                  constraints: { nullable: false }
+              - column:
+                  name: prenom
+                  type: VARCHAR(100)
+                  constraints: { nullable: false }
+              - column:
+                  name: date_naissance
+                  type: DATE
+                  constraints: { nullable: false }
+              - column:
+                  name: adresse
+                  type: VARCHAR(255)
+              - column:
+                  name: parent_id
+                  type: INT
+                  constraints: { nullable: false }
