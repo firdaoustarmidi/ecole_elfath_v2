@@ -1,0 +1,35 @@
+name: ecole-scolarite
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: db_scolarite
+      MYSQL_USER: scolarite
+      MYSQL_PASSWORD: scolarite
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "127.0.0.1:3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uscolarite", "-pscolarite"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  liquibase:
+    build: ./liquibase
+    depends_on:
+      mysql:
+        condition: service_healthy
+    command:
+      - --search-path=/liquibase/changelog
+      - --changelog-file=db.changelog-master.yaml
+      - --url=jdbc:mysql://mysql:3306/db_scolarite?allowPublicKeyRetrieval=true&useSSL=false
+      - --username=scolarite
+      - --password=scolarite
+      - update
+
+volumes:
+  mysql_data:
