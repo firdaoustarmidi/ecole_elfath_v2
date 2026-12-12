@@ -1,0 +1,41 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-inscriptions
+      author: scolarite
+      changes:
+        - createTable:
+            tableName: inscriptions
+            columns:
+              - column:
+                  name: id
+                  type: INT
+                  autoIncrement: true
+                  constraints: { primaryKey: true, nullable: false }
+              - column:
+                  name: eleve_id
+                  type: INT
+                  constraints: { nullable: false }
+              - column:
+                  name: classe_id
+                  type: INT
+                  constraints: { nullable: false }
+              - column:
+                  name: annee_scolaire
+                  type: VARCHAR(9)
+                  constraints: { nullable: false }
+              - column:
+                  name: statut
+                  type: VARCHAR(20)
+                  defaultValue: validee
+                  constraints: { nullable: false }
+        - addForeignKeyConstraint:
+            constraintName: fk_inscriptions_eleve
+            baseTableName: inscriptions
+            baseColumnNames: eleve_id
+            referencedTableName: eleves
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            constraintName: uq_inscriptions_eleve_annee
+            tableName: inscriptions
+            columnNames: eleve_id, annee_scolaire

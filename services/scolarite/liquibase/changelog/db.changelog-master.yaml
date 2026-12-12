@@ -2,3 +2,6 @@ databaseChangeLog:
   - include:
       file: 001-eleves.yaml
       relativeToChangelogFile: true
+  - include:
+      file: 002-inscriptions.yaml
+      relativeToChangelogFile: true
